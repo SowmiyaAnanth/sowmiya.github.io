@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sowmiya Anandarajah - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            line-height: 1.7;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(108, 92, 231, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(244, 67, 54, 0.08) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.15) translateY(-3px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .profile-pic {
+            width: 250px;
+            height: 320px;
+            border: 5px solid white;
+            border-radius: 20px;
+            object-fit: cover;
+            background: rgba(255,255,255,0.1);
+            display: block;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.6);
+            transition: all 0.3s;
+            transform: rotateY(0deg);
+        }
+
+        .profile-pic:hover {
+            transform: rotateY(5deg) translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.6);
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            letter-spacing: -1px;
+        }
+
+        .hero-text .title {
+            font-size: 20px;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            font-weight: 500;
+            color: #f0f0f0;
+            letter-spacing: 1px;
+        }
+
+        .hero-text p {
+            font-size: 15px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .contact-info-hero {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .contact-info-hero a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            font-weight: 500;
+        }
+
+        .contact-info-hero a:hover {
+            border-bottom-color: white;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 28px;
+            border-radius: 50px;
+            border: 2px solid white;
+            background: white;
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+        }
+
+        section {
+            padding: 4.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid #f093fb;
+            display: inline-block;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .about-card {
+            padding: 2.5rem;
+            background: white;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .about-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-card p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea 0%, #f093fb 100%);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            padding-left: 70px;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+
+        .timeline-item .date {
+            font-size: 13px;
+            color: #f093fb;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-item p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item ul {
+            margin-left: 1.5rem;
+            color: #555;
+        }
+
+        .timeline-item li {
+            font-size: 14px;
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+
+        .education-list {
+            list-style: none;
+        }
+
+        .education-item {
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .education-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .education-item h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+
+        .education-item .school {
+            font-size: 14px;
+            color: #f093fb;
+            font-weight: 500;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+            transition: all 0.3s;
+            border: none;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.2);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 2rem;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .project-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-header .year {
+            font-size: 13px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-body p {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        .project-body ul {
+            margin-left: 1.5rem;
+            color: #555;
+        }
+
+        .project-body li {
+            font-size: 13px;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            border-left: 5px solid #f093fb;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea 0%, #f093fb 100%);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .cert-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #667eea;
+        }
+
+        .cert-card p {
+            font-size: 13px;
+            color: #f093fb;
+            font-weight: 500;
+        }
+
+        .skills-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .skills-column h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #f093fb;
+        }
+
+        .skills-column ul {
+            list-style: none;
+        }
+
+        .skills-column li {
+            padding: 0.8rem 0;
+            font-size: 14px;
+            color: #555;
+            position: relative;
+            padding-left: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .skills-column li:hover {
+            color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .skills-column li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #f093fb;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .contact-section {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .contact-section h2 {
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+            -webkit-text-fill-color: white;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .contact-item i {
+            font-size: 28px;
+            color: #f0f0f0;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 38px;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .profile-pic {
+                width: 200px;
+                height: 250px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .skills-columns {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            section {
+                padding: 2.5rem 1rem;
+            }
+
+            section h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-code"></i> SA
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('about')">About</a></li>
+                <li><a onclick="scrollToSection('education')">Education</a></li>
+                <li><a onclick="scrollToSection('skills')">Skills</a></li>
+                <li><a onclick="scrollToSection('experience')">Experience</a></li>
+                <li><a onclick="scrollToSection('projects')">Projects</a></li>
+                <li><a onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+            
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-image">
+                <img class="profile-pic" src="profile.jpg" alt="Sowmiya Anandarajah">
+            </div>
+            <div class="hero-text">
+                <h1>Sowmiya Anandarajah</h1>
+                <p class="title">Software Engineer • Frontend Developer • UI/UX Designer</p>
+                <p>Passionate and driven undergraduate pursuing a BSc (Hons) in Information Technology at SLIIT. Specialized in frontend development and UI/UX design with proficiency in React.js, MERN Stack, and Figma. Committed to creating innovative digital solutions that improve user experiences.</p>
+                
+                <div class="hero-buttons">
+                    <a href="CV.pdf" download="Sowmiya_Anandarajah_CV.pdf" class="btn">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                    <a href="mailto:sowmiyaanandarajah@gmail.com" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Get In Touch
+                    </a>
+                    <a href="https://www.linkedin.com/in/asowmiya13/" target="_blank" class="btn btn-secondary" title="Visit LinkedIn Profile">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/SowmiyaAnanth/" target="_blank" class="btn btn-secondary" title="Visit GitHub Profile">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div style="max-width: 900px; margin: 0 auto; line-height: 1.8;">
+            <p style="font-size: 16px; color: #555; margin-bottom: 1.5rem;">
+                I am a passionate and driven undergraduate pursuing a BSc (Hons) in Information Technology at the Sri Lanka Institute of Information Technology (SLIIT). My journey in the field of technology has been shaped by hands-on experience, continuous learning, and a commitment to delivering innovative digital solutions. I specialize in frontend development and UI/UX design, with expertise in React.js, MERN Stack, and design tools like Figma.
+            </p>
+            
+            <p style="font-size: 16px; color: #555; margin-bottom: 1.5rem;">
+                With professional experience as a Trainee Software Engineer, I have developed the frontend of web applications using React.js and TypeScript, managed significant data records, and contributed to mobile app UI/UX design. I take pride in being a quick learner with strong problem-solving abilities, adaptability, and a passion for creating digital experiences that are both functional and aesthetically pleasing.
+            </p>
+            
+            <p style="font-size: 16px; color: #555;">
+                My career goal is to become a well-rounded full-stack software engineer specializing in frontend development and UI/UX design. I aspire to work on innovative projects that solve real-world problems and positively impact users' lives, combining technical expertise with design thinking to create seamless digital experiences.
+            </p>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <ul class="education-list">
+            <li class="education-item">
+                <h3>BSc (Hons) in Information Technology</h3>
+                <p class="school">Sri Lanka Institute of Information Technology (SLIIT) • 2022 - Present</p>
+            </li>
+            <li class="education-item">
+                <h3>NVQ Level 4 Qualification</h3>
+                <p class="school">National Apprentice and Industrial Training Authority (NAITA) • 2022 - 2023</p>
+                <p style="margin-top: 0.8rem; font-size: 13px; color: #555;">Essential technical skills and foundational training in IT</p>
+            </li>
+        </ul>
+    </section>
+
+    <section id="skills">
+        <h2>Technical & Soft Skills</h2>
+        <div class="skills-columns">
+            <div>
+                <h4>Technical Skills</h4>
+                <ul>
+                    <li>Frontend Development (React.js, HTML, CSS, JavaScript)</li>
+                    <li>TypeScript & Advanced JavaScript</li>
+                    <li>Full-Stack Development (MERN Stack)</li>
+                    <li>UI/UX Design (Figma, Prototyping, Wireframing)</li>
+                    <li>Version Control (Git, GitHub)</li>
+                    <li>Responsive Web Design</li>
+                    <li>State Management & APIs</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Soft Skills</h4>
+                <ul>
+                    <li>Problem-Solving & Critical Thinking</li>
+                    <li>Time Management & Organization</li>
+                    <li>Quick Learning & Adaptability</li>
+                    <li>Communication & Collaboration</li>
+                    <li>Design Thinking</li>
+                    <li>Attention to Detail</li>
+                    <li>Professional Writing & Presentation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="date">July 2024 - July 2025</div>
+                <h3>Trainee Software Engineer</h3>
+                <ul>
+                    <li><strong>Frontend Web Development:</strong> Developed the frontend of a web application using React.js and TypeScript, successfully managing over 1,500 records and reducing administrative task completion time by 30%.</li>
+                    <li><strong>Data Management:</strong> Centralized 250+ family records and donation histories, improving data retrieval speed by 40%.</li>
+                    <li><strong>UI/UX Design:</strong> Contributed to mobile app UI/UX design using Figma, translating conceptual ideas into interactive, user-friendly designs.</li>
+                    <li><strong>Teamwork:</strong> Worked in agile environments, learning the importance of user-centered design and collaborative teamwork.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <div class="date">2022 - Present</div>
+                <h3>Academic & Professional Development</h3>
+                <ul>
+                    <li>Pursuing BSc (Hons) in Information Technology at SLIIT with focus on advanced web development.</li>
+                    <li>Building a strong portfolio with multiple frontend and full-stack projects.</li>
+                    <li>Completing professional development courses and certifications.</li>
+                    <li>Developing expertise in modern web technologies and design practices.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Family Records Management System</h3>
+                    <div class="year">2024 - 2025</div>
+                </div>
+                <div class="project-body">
+                    <p><strong>Frontend Development with React.js & TypeScript</strong></p>
+                    <ul>
+                        <li>Developed a comprehensive web application for managing family records and donation histories</li>
+                        <li>Successfully handled over 1,500 records with optimized data retrieval</li>
+                        <li>Reduced administrative task completion time by 30%</li>
+                        <li>Improved data retrieval speed by 40% through efficient database design</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Mobile App UI/UX Design Project</h3>
+                    <div class="year">2024 - 2025</div>
+                </div>
+                <div class="project-body">
+                    <p><strong>UI/UX Design with Figma</strong></p>
+                    <ul>
+                        <li>Created interactive and user-friendly mobile app designs</li>
+                        <li>Translated conceptual ideas into high-fidelity prototypes</li>
+                        <li>Conducted user research and usability testing</li>
+                        <li>Implemented design best practices for responsive and intuitive interfaces</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>A-ARCH BUILD Project</h3>
+                    <div class="year">2024</div>
+                </div>
+                <div class="project-body">
+                    <p><strong>Full-Stack Development with MERN Stack</strong></p>
+                    <ul>
+                        <li>Developed automated proposal management module with dynamic categorization, unique ID tracking, and PDF report generation, increasing workflow efficiency by 35%</li>
+                        <li>Designed procurement tracking system with real-time status updates, vendor role assignments, and advanced search filters, reducing processing time by 40%</li>
+                        <li>Built centralized project management dashboard improving visibility for project managers and reducing manual tracking time by 30%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>CampingLanka.com UI/UX Redesign</h3>
+                    <div class="year">2025</div>
+                </div>
+                <div class="project-body">
+                    <p><strong>User-Centered Design & Research</strong></p>
+                    <ul>
+                        <li>Redesigned interface in Figma, enhancing responsiveness, accessibility, and visual hierarchy, achieving 35% improvement in user interaction quality</li>
+                        <li>Conducted comprehensive user research and usability testing with personas for sellers, buyers, and users</li>
+                        <li>Created dual-variant low-fidelity wireframes in MockFlow and high-fidelity prototypes in Figma with CRUD operations, achieving 90% task-completion rate</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>MERN Stack Full-Stack Projects</h3>
+                    <div class="year">2023-2025</div>
+                </div>
+                <div class="project-body">
+                    <p><strong>Full-Stack Development</strong></p>
+                    <ul>
+                        <li>Developed multiple full-stack applications using MERN (MongoDB, Express, React, Node.js)</li>
+                        <li>Implemented responsive frontend interfaces and robust backend APIs</li>
+                        <li>Practiced agile development methodologies and collaborative coding</li>
+                        <li>Gained expertise in database design and API integration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-section">
+            <h2>Let's Connect</h2>
+            <p style="font-size: 15px; margin-bottom: 1.5rem; opacity: 0.95;">I'm always interested in hearing about new projects and opportunities. Feel free to reach out!</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:sowmiyaanandarajah@gmail.com">sowmiyaanandarajah@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+94775014901">+94 77 501 4901</a>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+                <p style="font-size: 14px; margin-bottom: 1.5rem; opacity: 0.95;">Follow me on social media:</p>
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <a href="https://www.linkedin.com/in/asowmiya13/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; color: white; text-decoration: none; font-weight: 600; transition: all 0.3s; font-size: 14px;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        <i class="fab fa-linkedin" style="font-size: 28px;"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/SowmiyaAnanth/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; color: white; text-decoration: none; font-weight: 600; transition: all 0.3s; font-size: 14px;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        <i class="fab fa-github" style="font-size: 28px;"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sowmiya Anandarajah. All rights reserved. | <a href="#" style="color: #e0e7ff;">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function downloadCV() {
+            // Create a link element
+            const link = document.createElement('a');
+            link.href = 'Sowmiya_CV.pdf';
+            link.download = 'Sowmiya_CV.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
